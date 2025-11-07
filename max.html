@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annoy Max</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for Max's features and animations */
+        body {
+            font-family: 'Inter', sans-serif;
+            touch-action: manipulation; /* Prevents double-tap zoom on mobile */
+        }
+
+        #max-head {
+            transition: transform 0.1s ease-out, background-color 0.3s ease;
+        }
+
+        /* The Flinch Animation State */
+        .flinching #max-head {
+            transform: scale(0.95) rotate(-3deg) translateY(5px);
+        }
+
+        .eye {
+            transition: all 0.05s ease-in-out;
+            background-color: white;
+            overflow: hidden;
+        }
+
+        .pupil {
+            transition: all 0.1s ease-out;
+        }
+
+        /* Flinching Eyes (shut tight) */
+        .flinching .eye {
+            height: 8px !important;
+            border-radius: 4px !important;
+            background-color: #333 !important;
+        }
+        .flinching .pupil {
+            opacity: 0;
+        }
+
+        .eyebrow {
+            transition: all 0.1s ease-out;
+        }
+
+        /* Flinching Eyebrows (angry/pained) */
+        .flinching .eyebrow.left {
+            transform: rotate(30deg) translateY(10px);
+        }
+        .flinching .eyebrow.right {
+            transform: rotate(-30deg) translateY(10px);
+        }
+
+        .mouth {
+            transition: all 0.1s ease-out;
+        }
+
+        /* Flinching Mouth (grimace) */
+        .flinching .mouth {
+            width: 40px !important;
+            height: 10px !important;
+            border-radius: 10px !important;
+            background-color: #333;
+            transform: translateY(-10px);
+        }
+
+        /* Shake animation for severe annoyance */
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        .shaking {
+            animation: shake 0.5s;
+            animation-iteration-count: infinite;
+        }
+    </style>
+</head>
+<body class="bg-blue-50 h-screen flex flex-col items-center justify-center overflow-hidden">
+
+    <!-- Game Container -->
+    <div class="text-center space-y-8">
+        <div>
+            <h1 class="text-4xl font-bold text-slate-800 mb-2">Meet Max</h1>
+            <p class="text-slate-600">Click his face. He hates it.</p>
+        </div>
+
+        <!-- Score Board -->
+        <div class="bg-white p-4 rounded-2xl shadow-md w-64 mx-auto">
+            <div class="text-sm text-slate-500 uppercase font-semibold tracking-wider">Annoyance Level</div>
+            <div id="score" class="text-5xl font-black text-red-500 transition-all">0</div>
+        </div>
+
+        <!-- Max Container (The clickable area) -->
+        <div id="max-container" class="relative mx-auto cursor-pointer w-72 h-72 flex items-center justify-center select-none">
+            
+             <!-- Max's ONE AND ONLY Head -->
+             <div id="max-head" class="w-64 h-64 bg-[#ffdbac] rounded-[40%] relative shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-b-8 border-black/10 flex flex-col items-center justify-center shrink-0">
+
+                <!-- Ears -->
+                <div class="absolute -left-4 top-24 w-6 h-12 bg-[#ffdbac] rounded-l-xl border-l-4 border-black/5"></div>
+                <div class="absolute -right-4 top-24 w-6 h-12 bg-[#ffdbac] rounded-r-xl border-r-4 border-black/5"></div>
+
+                <!-- Hair -->
+                <div class="absolute -top-8 w-52 h-24 bg-stone-800 rounded-t-full rounded-b-3xl z-10"></div>
+                <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-16 h-16 bg-stone-800 rounded-full z-10"></div>
+
+                <!-- Face Features Container -->
+                <div class="relative top-4 flex flex-col items-center z-20">
+                    <!-- Eyebrows -->
+                    <div class="flex space-x-8 mb-3 w-full justify-center">
+                        <div class="eyebrow left w-12 h-3.5 bg-stone-900 rounded-full"></div>
+                        <div class="eyebrow right w-12 h-3.5 bg-stone-900 rounded-full"></div>
+                    </div>
+
+                    <!-- Eyes -->
+                    <div class="flex space-x-6 mb-5 w-full justify-center">
+                        <div class="eye w-14 h-14 bg-white rounded-full relative flex items-center justify-center shadow-inner">
+                            <div class="pupil w-6 h-6 bg-slate-800 rounded-full">
+                                <div class="w-2 h-2 bg-white rounded-full absolute top-1 right-1 opacity-80"></div>
+                            </div>
+                        </div>
+                        <div class="eye w-14 h-14 bg-white rounded-full relative flex items-center justify-center shadow-inner">
+                            <div class="pupil w-6 h-6 bg-slate-800 rounded-full">
+                                 <div class="w-2 h-2 bg-white rounded-full absolute top-1 right-1 opacity-80"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mouth -->
+                    <div class="mouth w-14 h-7 bg-red-900/80 rounded-b-full mb-2"></div>
+                </div>
+                
+                <!-- Beard -->
+                <div class="absolute bottom-0 w-full h-28 bg-stone-900 rounded-b-[40%] z-10"></div>
+
+                <!-- Blush/Redness -->
+                <div id="blush" class="absolute w-full h-full top-0 left-0 rounded-[40%] bg-red-500 mix-blend-overlay opacity-0 transition-opacity duration-500 pointer-events-none z-30"></div>
+            </div>
+        </div>
+
+        <p class="text-sm text-slate-400" id="status-text">Max is currently calm.</p>
+    </div>
+
+    <script>
+        const maxContainer = document.getElementById('max-container');
+        const maxHead = document.getElementById('max-head');
+        const scoreDisplay = document.getElementById('score');
+        const statusText = document.getElementById('status-text');
+        const blush = document.getElementById('blush');
+
+        let score = 0;
+        let flinchTimeout;
+        let isReallyAnnoyed = false;
+
+        // Sound effects using standard Web Audio API for simplicity and low latency
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playPokeSound() {
+            // Create a quick noise burst for the "thud" of clicking him
+            const bufferSize = audioCtx.sampleRate * 0.1; // 100ms
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize); // Fade out noise
+            }
+
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+
+            // Filter it to make it sound more like a thump than white noise
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = 300; 
+
+            noise.connect(filter);
+            filter.connect(audioCtx.destination);
+            noise.start();
+        }
+
+        function updateMaxState() {
+            // Change Max's base state based on score
+            if (score > 50) {
+                statusText.innerText = "MAX IS FURIOUS.";
+                maxHead.classList.add('shaking');
+                blush.style.opacity = '0.8'; // Very red face
+                if (!isReallyAnnoyed) {
+                     // One time furious trigger
+                     document.body.classList.remove('bg-blue-50');
+                     document.body.classList.add('bg-red-50');
+                     isReallyAnnoyed = true;
+                }
+            } else if (score > 20) {
+                statusText.innerText = "Max is getting irritated...";
+                blush.style.opacity = (score / 60).toString(); // Gradually get redder
+            } else if (score > 0) {
+                statusText.innerText = "Max is slightly bothered.";
+            }
+        }
+
+        maxContainer.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            score++;
+            scoreDisplay.innerText = score;
+            scoreDisplay.style.transform = 'scale(1.5)';
+            setTimeout(() => scoreDisplay.style.transform = 'scale(1)', 100);
+
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            playPokeSound();
+
+            clearTimeout(flinchTimeout);
+            maxContainer.classList.add('flinching');
+            updateMaxState();
+
+            flinchTimeout = setTimeout(() => {
+                maxContainer.classList.remove('flinching');
+            }, 150);
+        });
+
+    </script>
+</body>
+</html>
