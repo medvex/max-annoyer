@@ -10,11 +10,11 @@
         body {
             font-family: 'Inter', sans-serif;
             touch-action: manipulation; /* Prevents double-tap zoom on mobile */
-            transition: background-color 0.5s ease;
+            transition: background-color 0.5s ease, filter 0.5s ease;
         }
 
         #max-head {
-            transition: transform 0.1s ease-out, background-color 0.3s ease;
+            transition: transform 0.1s ease-out, background-color 0.3s ease, filter 0.3s ease, opacity 0.5s ease;
         }
 
         /* The Flinch Animation State */
@@ -30,9 +30,10 @@
 
         .pupil {
             transition: all 0.1s ease-out;
+            background-color: #1e293b; /* slate-800 */
         }
 
-        /* Flinching Eyes (shut tight) - overrides current state briefly */
+        /* Flinching Eyes (shut tight) */
         .flinching .eye {
             height: 8px !important;
             border-radius: 4px !important;
@@ -54,97 +55,115 @@
             transform: rotate(-30deg) translateY(-5px) !important;
         }
 
+        /* --- MOUTH STYLES --- */
+        
+        /* 1. Default Mouth State (HAPPY SMILE) */
         .mouth {
             transition: all 0.3s ease-in-out;
-            /* Default Mouth State (HAPPY SMILE) */
-             height: 20px;
-             width: 40px;
-             border-radius: 0 0 50% 50%; /* Rounded bottom for smile */
-             background-color: transparent;
-             border-bottom: 5px solid #554433; /* Use bottom border for smile curve */
+            height: 20px;
+            width: 40px;
+            border-radius: 0 0 50% 50%; /* Rounded bottom for smile */
+            background-color: transparent;
+            border-bottom: 6px solid #4a0404; /* Thicker deep red line for visibility */
+            box-sizing: border-box;
         }
 
-        /* Flinching Mouth (grimace) */
+        /* 2. Progressive Expression States */
+
+        /* Level 20: Mildly Irritated */
+        #face-features.level-20 .mouth {
+            height: 6px !important;
+            width: 45px !important;
+            border-radius: 2px !important;
+            background-color: #4a0404 !important;
+            border: none !important;
+            transform: translateY(2px);
+        }
+
+        /* Level 40: Irritated */
+        #face-features.level-40 .mouth {
+            height: 5px !important;
+            width: 35px !important;
+            background-color: #4a0404 !important;
+            border: none !important;
+            transform: translateY(3px);
+        }
+
+        /* Level 60: Angry Start (Frown) */
+        #face-features.level-60 .mouth {
+            height: 15px !important;
+            width: 40px !important;
+            border-radius: 50% 50% 0 0 !important; 
+            background-color: transparent !important;
+            border: none !important;
+            border-top: 6px solid #4a0404 !important;
+            transform: translateY(5px);
+        }
+
+        /* Level 80: Angrier (Deeper frown) */
+        #face-features.level-80 .mouth {
+            height: 20px !important;
+            width: 45px !important;
+            border-radius: 50% 50% 0 0 !important;
+            background-color: transparent !important;
+            border: none !important;
+            border-top: 7px solid #4a0404 !important;
+            transform: translateY(5px);
+        }
+        #face-features.level-80 .eye { height: 48px; }
+
+        /* Level 100: Furious (Open mouth) */
+        #face-features.level-100 .mouth {
+            height: 25px !important;
+            width: 50px !important;
+            border-radius: 40% 40% 10% 10% !important;
+            background-color: #4a0404 !important;
+            border: none !important;
+            transform: translateY(5px);
+        }
+        #face-features.level-100 .eye { height: 40px; }
+
+        /* Level 120+: Screaming */
+        #face-features.level-120 .mouth {
+            height: 30px !important;
+            width: 55px !important;
+            border-radius: 40% 40% 10% 10% !important;
+            background-color: #4a0404 !important;
+            border: none !important;
+            transform: translateY(5px) scale(1.1);
+        }
+        #face-features.level-120 .eye { height: 35px; }
+
+        /* Level 140+: Red Eyes / Tiny Pupils */
+        #face-features.level-140 .mouth {
+            height: 35px !important;
+            width: 60px !important;
+            border-radius: 40% 40% 10% 10% !important;
+            background-color: #4a0404 !important;
+            border: none !important;
+            transform: translateY(5px) scale(1.2);
+        }
+        #face-features.level-140 .eye { 
+            height: 35px; 
+            background-color: #ffaaaa !important; /* Red eyes */
+            box-shadow: 0 0 10px red;
+        }
+        #face-features.level-140 .pupil {
+            transform: scale(0.4); /* Pinprick pupils */
+        }
+
+
+        /* 3. Flinching Mouth (Grimace) */
         .flinching .mouth {
             width: 40px !important;
             height: 10px !important;
             border-radius: 10px !important;
             background-color: #333 !important;
             border: none !important;
-            transform: translateY(-5px) !important;
+            transform: translateY(-5px) !important; 
         }
 
-        /* --- Progressive Expression States --- */
-        /* Level 10: Mildly Irritated - Flat line, slightly lower */
-        .level-10 .mouth {
-            height: 6px !important;
-            width: 45px !important;
-            border-radius: 2px !important;
-            background-color: #554433 !important;
-            border: none !important;
-            transform: translateY(2px);
-        }
-
-        /* Level 20: Irritated - Tighter, smaller flat line */
-        .level-20 .mouth {
-            height: 4px !important;
-            width: 35px !important;
-            background-color: #554433 !important;
-            border: none !important;
-             transform: translateY(3px);
-        }
-
-        /* Level 30: Angry Start (Frown appears - curved DOWN now) */
-        .level-30 .mouth {
-            height: 15px !important;
-            width: 40px !important;
-            border-radius: 50% 50% 0 0 !important; /* Inverted curve for frown */
-            background-color: transparent !important;
-            border: none !important;
-            border-top: 5px solid #554433 !important; /* Use border for frown curve */
-             transform: translateY(5px);
-        }
-
-        /* Level 40: Angrier (Deeper frown) */
-        .level-40 .mouth {
-             height: 20px !important;
-            width: 45px !important;
-            border-radius: 50% 50% 0 0 !important;
-            background-color: transparent !important;
-            border: none !important;
-            border-top: 6px solid #443322 !important;
-             transform: translateY(5px);
-        }
-        .level-40 .eye { height: 48px; }
-
-        /* Level 50: Furious (Open angry mouth) */
-        .level-50 .mouth {
-            height: 25px !important;
-            width: 50px !important;
-            border-radius: 40% 40% 10% 10% !important; /* Sort of a yelling shape */
-            background-color: #331111 !important; /* Dark red inside mouth */
-            border: none !important; /* Remove frown border */
-             transform: translateY(5px);
-        }
-        .level-50 .eye { height: 40px; }
-
-        /* Level 60-90: Increasing intensity */
-        .level-60 .mouth {
-            height: 30px !important;
-            width: 55px !important;
-             transform: translateY(5px) scale(1.1);
-        }
-        .level-60 .eye { height: 35px; }
-
-        .level-80 .mouth {
-             height: 35px !important;
-            width: 60px !important;
-             transform: translateY(5px) scale(1.2);
-        }
-        .level-80 .eye { height: 30px; }
-
-
-        /* Shake animation */
+        /* Animations */
         @keyframes shake {
             0% { transform: translate(1px, 1px) rotate(0deg); }
             10% { transform: translate(-1px, -2px) rotate(-1deg); }
@@ -158,7 +177,6 @@
             90% { transform: translate(1px, 2px) rotate(0deg); }
             100% { transform: translate(1px, -2px) rotate(-1deg); }
         }
-        /* Faster shake for higher levels */
         @keyframes shake-fast {
              0% { transform: translate(2px, 2px) rotate(0deg); }
             25% { transform: translate(-2px, -3px) rotate(-2deg); }
@@ -166,9 +184,26 @@
             75% { transform: translate(-3px, 2px) rotate(-1deg); }
             100% { transform: translate(1px, -2px) rotate(1deg); }
         }
+        /* Level 170+ Glitch Effect */
+        @keyframes glitch {
+            0% { transform: translate(0) skew(0deg); }
+            20% { transform: translate(-2px, 2px) skew(2deg); }
+            40% { transform: translate(-2px, -2px) skew(-2deg); }
+            60% { transform: translate(2px, 2px) skew(2deg); }
+            80% { transform: translate(2px, -2px) skew(-2deg); }
+            100% { transform: translate(0) skew(0deg); }
+        }
+        /* Level 400+ Spin */
+        @keyframes spin-chaos {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(0.8); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
 
         .shaking { animation: shake 0.5s infinite; }
         .shaking-violent { animation: shake-fast 0.25s infinite; }
+        .glitching { animation: glitch 0.1s infinite; filter: hue-rotate(90deg) contrast(1.5); }
+        .spinning { animation: spin-chaos 2s linear infinite; }
 
         /* Steam Animation */
         @keyframes steam {
@@ -181,6 +216,15 @@
         }
         .steaming .steam-left { animation: steam 1s infinite ease-out; }
         .steaming .steam-right { animation: steam 1s infinite ease-out; animation-delay: 0.5s; }
+        
+        /* Level 300 Invert */
+        .inverted-world { filter: invert(1); }
+
+        /* Level 350 Blur */
+        .blurred-world { filter: blur(2px); }
+        
+        /* Hidden helper */
+        .hidden-max { opacity: 0; pointer-events: none; }
     </style>
 </head>
 <body class="bg-blue-50 h-screen flex flex-col items-center justify-center overflow-hidden transition-colors duration-1000">
@@ -188,7 +232,7 @@
     <div class="text-center space-y-8">
         <div>
             <h1 class="text-4xl font-bold text-slate-800 mb-2">Meet Max</h1>
-            <p class="text-slate-600">Click his face. He hates it.</p>
+            <p id="subtitle" class="text-slate-600">Click his face. He hates it.</p>
         </div>
 
         <div class="bg-white p-4 rounded-2xl shadow-md w-64 mx-auto">
@@ -197,6 +241,16 @@
         </div>
 
         <div id="max-container" class="relative mx-auto cursor-pointer w-72 h-72 flex items-center justify-center select-none">
+             
+             <!-- Quit Message (Hidden by default) -->
+             <div id="quit-message" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center hidden z-50">
+                <div class="bg-white p-6 rounded-xl shadow-2xl border-4 border-black">
+                    <h2 class="text-2xl font-bold text-black mb-2">MAX HAS LEFT.</h2>
+                    <p class="text-gray-600">He moved to a quieter website.</p>
+                    <button onclick="location.reload()" class="mt-4 px-4 py-2 bg-black text-white rounded hover:bg-gray-800">Apologize & Reset</button>
+                </div>
+             </div>
+
              <!-- Steam Particles Container -->
              <div id="steam-container" class="absolute w-full h-full pointer-events-none hidden">
                 <div class="steam-particle steam-left" style="left: 0px; top: 100px;"></div>
@@ -208,8 +262,9 @@
              <div id="max-head" class="w-64 h-64 bg-[#ffdbac] rounded-[40%] relative shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-b-8 border-black/10 flex flex-col items-center justify-center shrink-0">
                 <div class="absolute -left-4 top-24 w-6 h-12 bg-[#ffdbac] rounded-l-xl border-l-4 border-black/5"></div>
                 <div class="absolute -right-4 top-24 w-6 h-12 bg-[#ffdbac] rounded-r-xl border-r-4 border-black/5"></div>
-                <div class="absolute -top-8 w-52 h-24 bg-stone-800 rounded-t-full rounded-b-3xl z-10"></div>
-                <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-16 h-16 bg-stone-800 rounded-full z-10"></div>
+                
+                <!-- Hair -->
+                <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-[90%] h-32 bg-stone-800 rounded-t-[50%] rounded-b-xl z-10"></div>
 
                 <div id="face-features" class="relative top-4 flex flex-col items-center z-20 transition-all duration-300">
                     <div class="flex space-x-8 mb-3 w-full justify-center">
@@ -228,11 +283,11 @@
                             </div>
                         </div>
                     </div>
-                    <!-- Initial neutral mouth -->
                     <div class="mouth mb-2"></div>
                 </div>
                 <div class="absolute bottom-0 w-full h-28 bg-stone-900 rounded-b-[40%] z-10"></div>
-                <div id="blush" class="absolute w-full h-full top-0 left-0 rounded-[40%] bg-red-500 mix-blend-overlay opacity-0 transition-opacity duration-500 pointer-events-none z-30"></div>
+                <!-- Blush -->
+                <div id="blush" class="absolute w-full h-full top-0 left-0 rounded-[40%] bg-red-500 mix-blend-overlay opacity-0 transition-opacity duration-500 pointer-events-none z-5"></div>
             </div>
         </div>
 
@@ -248,13 +303,19 @@
         const blush = document.getElementById('blush');
         const body = document.body;
         const steamContainer = document.getElementById('steam-container');
+        const quitMessage = document.getElementById('quit-message');
+        const subtitle = document.getElementById('subtitle');
 
         let score = 0;
         let flinchTimeout;
         let coolDownInterval;
+        let isCoolingDown = false; 
+        let isGameOver = false;
+
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
         function playPokeSound() {
+            if(isGameOver) return;
             const bufferSize = audioCtx.sampleRate * 0.1; 
             const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
             const data = buffer.getChannelData(0);
@@ -262,7 +323,7 @@
             const noise = audioCtx.createBufferSource();
             noise.buffer = buffer;
             const filter = audioCtx.createBiquadFilter();
-            filter.type = 'lowpass'; filter.frequency.value = 300; 
+            filter.type = 'lowpass'; filter.frequency.value = 300 + score; // Pitch goes up with score 
             noise.connect(filter); filter.connect(audioCtx.destination); noise.start();
         }
 
@@ -277,91 +338,191 @@
         }
 
         function updateMaxState() {
-            // Reset all level classes first
-            faceFeatures.classList.remove('level-10', 'level-20', 'level-30', 'level-40', 'level-50', 'level-60', 'level-80');
-            maxHead.classList.remove('shaking', 'shaking-violent');
-            steamContainer.classList.add('hidden'); steamContainer.classList.remove('steaming');
+            if (isGameOver) return;
 
-            // Apply new state based on score
-            if (score >= 100) {
-                statusText.innerText = "MAX IS OVERHEATING! LET HIM REST!";
-                faceFeatures.classList.add('level-80'); // Keep him furious looking
+            // Reset all base classes
+            faceFeatures.className = "relative top-4 flex flex-col items-center z-20 transition-all duration-300";
+            maxHead.className = "w-64 h-64 bg-[#ffdbac] rounded-[40%] relative shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-b-8 border-black/10 flex flex-col items-center justify-center shrink-0";
+            steamContainer.classList.add('hidden'); steamContainer.classList.remove('steaming');
+            blush.style.opacity = '0';
+            body.className = "bg-blue-50 h-screen flex flex-col items-center justify-center overflow-hidden transition-colors duration-1000";
+            body.classList.remove("inverted-world", "blurred-world"); // Clear body filters
+
+            // --- LEVEL 500: GAME OVER ---
+            if (score >= 500) {
+                isGameOver = true;
+                maxHead.classList.add("hidden-max");
+                quitMessage.classList.remove("hidden");
+                statusText.innerText = "";
+                subtitle.innerText = "He's gone.";
+                body.className = "bg-white h-screen flex flex-col items-center justify-center overflow-hidden";
+                return;
+            }
+
+            // --- LEVEL 450: SINGULARITY ---
+            if (score >= 450) {
+                statusText.innerText = isCoolingDown ? "The singularity is stabilizing." : "MAX IS COLLAPSING INTO A BLACK HOLE!";
+                faceFeatures.classList.add('level-140'); 
+                maxHead.classList.add('spinning');
+                maxHead.style.transform = "scale(0.2)"; // Shrink him
+                blush.style.opacity = '0';
+                body.className = "bg-black h-screen flex flex-col items-center justify-center overflow-hidden";
+                return;
+            }
+            maxHead.style.transform = ""; // Reset scale if not 450
+
+            // --- LEVEL 400: GRAVITY FAILURE ---
+            if (score >= 400) {
+                statusText.innerText = isCoolingDown ? "Gravity is returning." : "GRAVITY IS FAILING!";
+                faceFeatures.classList.add('level-140'); 
+                maxHead.classList.add('spinning');
+                blush.style.opacity = '1';
+                body.className = "bg-slate-900 h-screen flex flex-col items-center justify-center overflow-hidden";
+                return;
+            }
+
+             // --- LEVEL 350: QUANTUM BLUR ---
+             if (score >= 350) {
+                statusText.innerText = isCoolingDown ? "Max is slowing down." : "MAX IS VIBRATING AT QUANTUM SPEEDS!";
+                faceFeatures.classList.add('level-140'); 
                 maxHead.classList.add('shaking-violent');
                 blush.style.opacity = '1';
-                body.className = "bg-red-950 h-screen flex flex-col items-center justify-center overflow-hidden transition-colors duration-1000";
-                steamContainer.classList.remove('hidden');
-                steamContainer.classList.add('steaming');
-            } else if (score >= 80) {
-                statusText.innerText = "MAX IS ABOUT TO EXPLODE.";
-                faceFeatures.classList.add('level-80');
+                body.className = "bg-purple-900 h-screen flex flex-col items-center justify-center overflow-hidden";
+                body.classList.add("blurred-world");
+                return;
+            }
+
+            // --- LEVEL 300: INVERTED REALITY ---
+            if (score >= 300) {
+                statusText.innerText = isCoolingDown ? "Reality is normalizing." : "REALITY IS INVERTING!";
+                faceFeatures.classList.add('level-140'); 
                 maxHead.classList.add('shaking-violent');
-                blush.style.opacity = '0.9';
-                body.className = "bg-red-200 h-screen flex flex-col items-center justify-center overflow-hidden transition-colors duration-1000";
-            } else if (score >= 60) {
-                 statusText.innerText = "Max is furious.";
-                 faceFeatures.classList.add('level-60');
-                 maxHead.classList.add('shaking');
-                 blush.style.opacity = '0.8';
-                 body.className = "bg-red-100 h-screen flex flex-col items-center justify-center overflow-hidden transition-colors duration-1000";
-            } else if (score >= 50) {
-                statusText.innerText = "Max is very angry.";
-                faceFeatures.classList.add('level-50');
+                body.classList.add("inverted-world"); // Invert colors
+                return;
+            }
+
+             // --- LEVEL 250: DISTORTION ---
+             if (score >= 250) {
+                statusText.innerText = isCoolingDown ? "The distortion is fading." : "THE UNIVERSE IS BENDING!";
+                faceFeatures.classList.add('level-140'); 
+                maxHead.classList.add('shaking-violent');
+                maxHead.style.transform = "skew(20deg)";
+                body.className = "bg-stone-900 h-screen flex flex-col items-center justify-center overflow-hidden";
+                return;
+            }
+            maxHead.style.transform = "";
+
+            // --- LEVEL 200: ASCENSION ---
+            if (score >= 200) {
+                statusText.innerText = isCoolingDown ? "The void is receding." : "MAX HAS ASCENDED.";
+                faceFeatures.classList.add('level-140'); 
+                maxHead.classList.add('glitching');
+                blush.style.opacity = '0'; 
+                body.className = "bg-black h-screen flex flex-col items-center justify-center overflow-hidden";
+                steamContainer.classList.remove('hidden'); steamContainer.classList.add('steaming');
+            } 
+            // --- LEVEL 170: GLITCHING ---
+            else if (score >= 170) {
+                statusText.innerText = isCoolingDown ? "Max is glitching back to reality." : "REALITY IS COLLAPSING!";
+                faceFeatures.classList.add('level-140'); 
+                maxHead.classList.add('glitching');
+                blush.style.opacity = '1';
+                body.className = "bg-red-950 h-screen flex flex-col items-center justify-center overflow-hidden";
+            }
+            // --- LEVEL 140: POSSESSED ---
+            else if (score >= 140) {
+                statusText.innerText = isCoolingDown ? "Max's pupils are returning." : "MAX IS POSSESSED BY RAGE!";
+                faceFeatures.classList.add('level-140'); // Red eyes, tiny pupils
+                maxHead.classList.add('shaking-violent');
+                blush.style.opacity = '1';
+                body.className = "bg-red-900 h-screen flex flex-col items-center justify-center overflow-hidden";
+                steamContainer.classList.remove('hidden'); steamContainer.classList.add('steaming');
+            }
+            // --- LEVEL 110: SMOKE START ---
+            else if (score >= 110) {
+                statusText.innerText = isCoolingDown ? "Max is cooling down." : "MAX IS EMITTING SMOKE!";
+                faceFeatures.classList.add('level-120');
+                maxHead.classList.add('shaking-violent');
+                blush.style.opacity = '1';
+                body.className = "bg-red-800 h-screen flex flex-col items-center justify-center overflow-hidden";
+                steamContainer.classList.remove('hidden'); steamContainer.classList.add('steaming');
+            }
+            // --- LEVEL 80: SEETHING ---
+            else if (score >= 80) {
+                statusText.innerText = isCoolingDown ? "Max is trying to relax." : "MAX IS SEETHING.";
+                faceFeatures.classList.add('level-100');
                 maxHead.classList.add('shaking');
-                blush.style.opacity = '0.7';
-                body.className = "bg-orange-100 h-screen flex flex-col items-center justify-center overflow-hidden transition-colors duration-1000";
-            } else if (score >= 40) {
-                statusText.innerText = "Max is getting angry.";
+                blush.style.opacity = '0.9';
+                body.className = "bg-red-600 h-screen flex flex-col items-center justify-center overflow-hidden";
+            }
+            // --- LEVEL 60: FURIOUS ---
+            else if (score >= 60) {
+                statusText.innerText = isCoolingDown ? "Max is lowering his voice." : "Max is furious.";
+                faceFeatures.classList.add('level-80');
+                maxHead.classList.add('shaking');
+                blush.style.opacity = '0.8';
+                body.className = "bg-red-400 h-screen flex flex-col items-center justify-center overflow-hidden";
+            }
+            // --- LEVEL 40: VERY ANGRY ---
+            else if (score >= 40) {
+                 statusText.innerText = isCoolingDown ? "Max is calming down." : "Max is very angry.";
+                 faceFeatures.classList.add('level-60');
+                 blush.style.opacity = '0.6';
+                 body.className = "bg-orange-300 h-screen flex flex-col items-center justify-center overflow-hidden";
+            } 
+            // --- LEVEL 20: ANNOYED ---
+            else if (score >= 20) {
+                statusText.innerText = isCoolingDown ? "Max is slightly better." : "Max is getting annoyed.";
                 faceFeatures.classList.add('level-40');
-                blush.style.opacity = '0.6';
-                body.className = "bg-orange-50 h-screen flex flex-col items-center justify-center overflow-hidden transition-colors duration-1000";
-             } else if (score >= 30) {
-                statusText.innerText = "Max is annoyed.";
-                faceFeatures.classList.add('level-30');
-                blush.style.opacity = '0.5';
-                body.className = "bg-yellow-50 h-screen flex flex-col items-center justify-center overflow-hidden transition-colors duration-1000";
-            } else if (score >= 20) {
-                statusText.innerText = "Max is irritated.";
+                blush.style.opacity = '0.4';
+                body.className = "bg-yellow-100 h-screen flex flex-col items-center justify-center overflow-hidden";
+            } 
+            // --- LEVEL 5: IRRITATED ---
+            else if (score >= 5) {
+                statusText.innerText = isCoolingDown ? "Max is okay." : "Max is irritated.";
                 faceFeatures.classList.add('level-20');
-                blush.style.opacity = '0.3';
-                body.className = "bg-blue-50 h-screen flex flex-col items-center justify-center overflow-hidden transition-colors duration-1000";
-            } else if (score >= 10) {
-                statusText.innerText = "Max is slightly bothered.";
-                faceFeatures.classList.add('level-10');
-                blush.style.opacity = '0.1';
-                body.className = "bg-blue-50 h-screen flex flex-col items-center justify-center overflow-hidden transition-colors duration-1000";
-            } else {
-                statusText.innerText = "Max is currently happy.";
+                blush.style.opacity = '0.2';
+                body.className = "bg-blue-50 h-screen flex flex-col items-center justify-center overflow-hidden";
+            }
+            // --- LEVEL 0: HAPPY ---
+            else {
+                statusText.innerText = isCoolingDown ? "Max is happy again." : "Max is currently happy.";
                 blush.style.opacity = '0';
-                body.className = "bg-blue-50 h-screen flex flex-col items-center justify-center overflow-hidden transition-colors duration-1000";
+                body.className = "bg-blue-50 h-screen flex flex-col items-center justify-center overflow-hidden";
             }
         }
 
         function startCoolDown() {
             clearInterval(coolDownInterval);
             coolDownInterval = setInterval(() => {
-                if (score > 0) {
+                if (score > 0 && !isGameOver) {
+                    isCoolingDown = true;
                     score--;
                     scoreDisplay.innerText = score;
                     updateMaxState();
                 }
-            }, 3000); // Decrease score every 3 seconds
+            }, 2500); 
         }
 
         maxContainer.addEventListener('pointerdown', (e) => {
             e.preventDefault();
+            if (isGameOver) return;
+
             score++;
             scoreDisplay.innerText = score;
             
-            // Reset cool down timer on every click
+            isCoolingDown = false; 
+            
             clearInterval(coolDownInterval);
             startCoolDown();
 
-            // Sound & Visuals
             scoreDisplay.style.transform = 'scale(1.5)';
             setTimeout(() => scoreDisplay.style.transform = 'scale(1)', 100);
             if (audioCtx.state === 'suspended') audioCtx.resume();
             playPokeSound();
-            if (score === 100) playSteamSound();
+            
+            // Play specific sounds for milestones
+            if (score === 110) playSteamSound();
 
             clearTimeout(flinchTimeout);
             maxContainer.classList.add('flinching');
@@ -372,7 +533,6 @@
             }, 150);
         });
 
-        // Start the cool down timer immediately
         startCoolDown();
     </script>
 </body>
